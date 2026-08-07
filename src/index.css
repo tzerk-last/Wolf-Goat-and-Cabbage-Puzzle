@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del juego. Tailwind v4 los expone como utilidades (`text-ink`,
+ * `font-display`, `xs:`), así que la paleta vive en un solo sitio.
+ */
+@theme {
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+
+  --color-ink: #3b2e5a;
+  --color-water: #7fd0e8;
+  --color-deep: #4f9fd8;
+  --color-peach: #ff9b86;
+  --color-blush: #ff85a8;
+  --color-meadow: #a9dc92;
+  --color-sand: #f6e2b8;
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-[#f4f0ff] font-sans text-ink antialiased;
+    /* Evita el rebote de scroll sobre el tablero en móvil. */
+    overscroll-behavior-y: none;
+  }
+
+  /* El tablero es táctil: sin selección accidental al tocar rápido. */
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
